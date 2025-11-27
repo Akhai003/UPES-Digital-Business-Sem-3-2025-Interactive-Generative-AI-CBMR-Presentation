@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Report: Consumer Behaviour</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #020204; font-family: 'Inter', sans-serif; }
+        #aroma-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; filter: contrast(1.2) brightness(1.1); }
+        .glass-panel { position: relative; z-index: 10; background: rgba(15, 15, 20, 0.45); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; opacity: 0; transform: translateY(20px); animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        .code-container { background-color: #0d0e12; font-family: 'Fira Code', monospace; font-size: 13px; line-height: 1.5; overflow: auto; color: #a9b7c6; white-space: pre; border-top: 1px solid rgba(255,255,255,0.05); }
+        .code-container::-webkit-scrollbar { width: 10px; height: 10px; }
+        .code-container::-webkit-scrollbar-track { background: #0d0e12; }
+        .code-container::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; border: 2px solid #0d0e12; }
+        .code-container::-webkit-scrollbar-thumb:hover { background: #475569; }
+        ::selection { background: rgba(0, 255, 255, 0.2); color: white; }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen w-screen">
+
+    <canvas id="aroma-canvas"></canvas>
+
+    <div class="glass-panel w-[95%] h-[92%] md:w-[85%] md:h-[88%]">
+        <div class="px-6 py-4 flex flex-col md:flex-row justify-between items-center bg-white/5 border-b border-white/5">
+            <div class="mb-4 md:mb-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444]"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500 shadow-[0_0_10px_#eab308]"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500 shadow-[0_0_10px_#22c55e]"></div>
+                    <span class="ml-4 text-white font-bold tracking-widest uppercase text-sm">Source Code Report</span>
+                </div>
+            </div>
+            <button onclick="copyCode()" class="group relative px-5 py-2 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 rounded-md transition-all duration-300 flex items-center gap-2 overflow-hidden">
+                <span class="relative z-10 text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                    <span id="copy-label">Copy to Clipboard</span>
+                </span>
+                <div class="absolute inset-0 bg-cyan-400/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </button>
+        </div>
+
+        <div class="code-container flex-1 p-6" id="code-display">Loading Code...</div>
+
+        <div class="py-2 px-4 bg-black/40 border-t border-white/5 flex justify-between text-[10px] text-gray-500 font-mono uppercase">
+            <span>Fluid Engine: Active</span>
+            <span>Presentation Code: Loaded</span>
+        </div>
+    </div>
+
+    <!-- SAFE STORAGE FOR RAW CODE -->
+    <textarea id="hidden-source" style="display:none;">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Influence of Culture on Consumer Behaviour</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&family=Source+Sans+Pro:wght@300;400;700&family=Inter:wght@300;400;700;900&family=Roboto:wght@300;400;700&family=Oswald:wght@700&family=Lora:ital,wght@1,500&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'heading-s1': ['Poppins', 'sans-serif'], 
+                        'body-s1': ['"Source Sans Pro"', 'sans-serif'], 
+                        'heading-dark': ['Inter', 'sans-serif'], 
+                        'body-dark': ['Roboto', 'sans-serif'],    
+                        's3-heading': ['Oswald', 'sans-serif'],
+                        's3-body': ['Lora', 'serif'],
+                        's4-body': ['"Source Sans Pro"', 'sans-serif'], 
+                        's5-heading': ['Oswald', 'sans-serif'],
+                        's5-body': ['Roboto', 'sans-serif'],
+                        's7-heading': ['Oswald', 'sans-serif'],
+                        's7-body': ['Lora', 'serif'],
+                        's89-heading': ['Oswald', 'sans-serif'],
+                        's89-body': ['Roboto', 'sans-serif'],
+                        's10-heading': ['Orbitron', 'sans-serif'], 
+                        's10-body': ['Rajdhani', 'sans-serif'],    
+                        's11-heading': ['Oswald', 'sans-serif'],
+                        's11-body': ['Roboto', 'sans-serif'],
+                        's12-heading': ['Oswald', 'sans-serif'], 
+                        's12-body': ['Lora', 'serif'],    
+                    },
+                    colors: {
+                        'accent-blue': '#00BFFF', 
+                        'accent-blue-s1': '#3b82f6', 
+                        'netflix-red': '#E50914',
+                        'theme-gold': '#FFD700', 
+                        'theme-forest': '#228B22',
+                        'theme-purple': '#9370DB', 
+                        'theme-cyan': '#00FFFF', 
+                        'theme-crimson': '#DC143C', 
+                        'theme-magenta': '#FF00FF', 
+                        'theme-orange': '#FFA500', 
+                        'theme-silver': '#C0C0C0', 
+                        'theme-success': '#32CD32', 
+                        'theme-failure': '#FF4500', 
+                        's3-bg': '#111827', 
+                        's3-accent-dark': '#991b1b',
+                        's3-accent-hot': '#F59E0B', 
+                        'transition-1-2': '#D8BFD8', 
+                        'transition-2-3': '#111827', 
+                        'transition-3-2': '#8A2BE2', 
+                        's4-main-glow': '#4ade80', 
+                        's4-card-bg': 'rgba(17, 24, 39, 0.7)', 
+                        's4-card-border': 'rgba(74, 222, 128, 0.3)', 
+                        's4-hover-glow': '#8B5CF6', 
+                        's5-bg': '#1e1b4b', 
+                        's5-accent1': '#9370DB', 
+                        's5-accent2': '#D8BFD8', 
+                        's7-bg': '#18181b', 
+                        's7-accent1': '#FFD700', 
+                        's7-accent2': '#fef08a', 
+                        's8-bg': '#000000',
+                        's8-accent1': '#FF00FF', 
+                        's8-accent2': '#fbcfe8', 
+                        's9-bg': '#0c0a09', 
+                        's9-accent1': '#FFA500', 
+                        's9-accent2': '#fed7aa', 
+                        's10-bg': '#0f1700', 
+                        's10-accent1': '#32CD32', 
+                        's10-accent2': '#bef264',
+                        's11-bg': '#18181b', 
+                        's12-bg': '#141100', 
+                        's12-accent-gold': '#FFD700', 
+                        's12-accent-green': '#228B22', 
+                        's12-panel-text': '#fcf6a8', 
+                    },
+                    keyframes: {
+                        'pulse-glow-red-dim': {
+                            '0%, 100%': { textShadow: '0 0 5px #f87171, 0 0 10px #f87171' },
+                            '50%': { textShadow: '0 0 10px #f87171, 0 0 20px #dc2626' },
+                        },
+                        'fade-in-up': {
+                            'from': { opacity: '0', transform: 'translateY(30px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'flip-in-x': {
+                            'from': { opacity: '0', transform: 'rotateX(90deg)' },
+                            'to': { opacity: '1', transform: 'rotateX(0deg)' },
+                        },
+                        'slide-in-left': {
+                            'from': { opacity: '0', transform: 'translateX(-50px)' },
+                            'to': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        's3-card-reveal': {
+                            'from': { opacity: '0', transform: 'translateY(40px) scale(0.95)' },
+                            'to': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        }
+                    },
+                    animation: {
+                        'pulse-glow-red-dim': 'pulse-glow-red-dim 3s ease-in-out infinite',
+                        'fade-in-up': 'fade-in-up 0.6s ease-out forwards',
+                        'flip-in-x': 'flip-in-x 0.6s ease-out forwards',
+                        'slide-in-left': 'slide-in-left 0.6s ease-out forwards',
+                        's3-card-reveal': 's3-card-reveal 0.8s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style type="text/tailwindcss">
+        body {
+            @apply font-body-dark;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000000;
+            color: #E5E7EB;
+        }
+        .slide {
+            @apply absolute top-0 left-0 flex h-screen w-screen items-center justify-center overflow-hidden;
+            background-color: #000000;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide#slide-1 {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f3f4f6 50%, #d1fae5 100%);
+            color: #111827; 
+            @apply font-body-s1; 
+        }
+        .slide#slide-3 { @apply bg-s3-bg; color: #E5E7EB; }
+        .slide#slide-4 { background-color: #0d0d0d; }
+        .slide#slide-5 { @apply bg-s5-bg; color: #E5E7EB; }
+        .slide#slide-7 { @apply bg-s7-bg; color: #E5E7EB; }
+        .slide#slide-8 { @apply bg-s8-bg; color: #E5E7EB; }
+        .slide#slide-9 { @apply bg-s9-bg; color: #E5E7EB; }
+        .slide#slide-10 { @apply bg-s10-bg; color: #E5E7EB; }
+        .slide#slide-11 { @apply bg-s11-bg; color: #E5E7EB; }
+        .slide#slide-12 { @apply bg-s12-bg; color: #E5E7EB; }
+
+        .slide.active { opacity: 1; pointer-events: auto; z-index: 10; }
+        
+        .nav-arrow {
+            @apply fixed top-1/2 z-[1000] flex h-14 w-14 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-accent-blue/30 bg-gray-900/40 text-accent-blue/70 opacity-80 shadow-lg transition-all duration-300;
+            backdrop-filter: blur(5px);
+        }
+        .nav-arrow:hover {
+            @apply scale-110 bg-accent-blue/80 text-white opacity-100;
+            box-shadow: 0 0 20px #00BFFF;
+        }
+        
+        #slide-1.active ~ .nav-arrow { @apply border-white/30 bg-white/20 text-gray-800/70; }
+        #slide-1.active ~ .nav-arrow:hover { @apply bg-white/50 text-gray-900; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+
+        #slide-3.active ~ .nav-arrow { @apply border-s3-accent-hot/30 bg-s3-bg/40 text-s3-accent-hot/70; }
+        #slide-3.active ~ .nav-arrow:hover { @apply bg-s3-accent-hot/10 text-s3-accent-hot; border-color: #F59E0B; box-shadow: 0 0 20px #F59E0B; }
+        
+        #slide-4.active ~ .nav-arrow { @apply border-s4-main-glow/30 bg-gray-900/40 text-s4-main-glow/70; }
+        #slide-4.active ~ .nav-arrow:hover { @apply bg-s4-main-glow/10 text-s4-main-glow; border-color: theme('colors.s4-main-glow'); box-shadow: 0 0 20px theme('colors.s4-main-glow'); }
+        
+        #slide-5.active ~ .nav-arrow { @apply border-s5-accent1/30 bg-s5-bg/40 text-s5-accent1/70; }
+        #slide-5.active ~ .nav-arrow:hover { @apply bg-s5-accent1/10 text-s5-accent1; border-color: theme('colors.s5-accent1'); box-shadow: 0 0 20px theme('colors.s5-accent1'); }
+
+        #slide-7.active ~ .nav-arrow { @apply border-s7-accent1/30 bg-s7-bg/40 text-s7-accent1/70; }
+        #slide-7.active ~ .nav-arrow:hover { @apply bg-s7-accent1/10 text-s7-accent1; border-color: theme('colors.s7-accent1'); box-shadow: 0 0 20px theme('colors.s7-accent1'); }
+        
+        #slide-8.active ~ .nav-arrow { @apply border-s8-accent1/30 bg-s8-bg/40 text-s8-accent1/70; }
+        #slide-8.active ~ .nav-arrow:hover { @apply bg-s8-accent1/10 text-s8-accent1; border-color: theme('colors.s8-accent1'); box-shadow: 0 0 20px theme('colors.s8-accent1'); }
+        
+        #slide-9.active ~ .nav-arrow { @apply border-s9-accent1/30 bg-s9-bg/40 text-s9-accent1/70; }
+        #slide-9.active ~ .nav-arrow:hover { @apply bg-s9-accent1/10 text-s9-accent1; border-color: theme('colors.s9-accent1'); box-shadow: 0 0 20px theme('colors.s9-accent1'); }
+
+        #slide-10.active ~ .nav-arrow { @apply border-s10-accent1/30 bg-s10-bg/40 text-s10-accent1/70; }
+        #slide-10.active ~ .nav-arrow:hover { @apply bg-s10-accent1/10 text-s10-accent1; border-color: theme('colors.s10-accent1'); box-shadow: 0 0 20px theme('colors.s10-accent1'); }
+
+        #slide-11.active ~ .nav-arrow { @apply border-gray-500/30 bg-s11-bg/40 text-gray-400/70; }
+        #slide-11.active ~ .nav-arrow:hover { @apply bg-gray-700/10 text-gray-200; border-color: theme('colors.gray.500'); box-shadow: 0 0 20px theme('colors.gray.500'); }
+        
+        #slide-12.active ~ .nav-arrow { @apply border-s12-accent-gold/30 bg-s12-bg/40 text-s12-accent-gold/70; }
+        #slide-12.active ~ .nav-arrow:hover { @apply bg-s12-accent-gold/10 text-s12-accent-gold; border-color: theme('colors.s12-accent-gold'); box-shadow: 0 0 20px theme('colors.s12-accent-gold'); }
+
+        #nav-prev { left: 2rem; }
+        #nav-next { right: 2rem; }
+
+        .interactive-canvas { @apply absolute top-0 left-0 h-full w-full; z-index: 0; }
+        .slide-content { @apply relative z-10 w-full p-16 text-center; }
+        
+        .floating-card { @apply mx-auto max-w-6xl rounded-lg border border-gray-700/50 bg-gray-900/50 p-10 shadow-xl; backdrop-filter: blur(10px) saturate(1.2); pointer-events: auto; }
+        
+        .slide-title { @apply font-heading-dark text-6xl font-black uppercase tracking-tight text-white mb-10; }
+        .slide-subheading { @apply font-heading-dark text-3xl font-bold text-accent-blue mb-4; }
+        .slide-body { @apply font-body-dark text-2xl font-light text-gray-300 space-y-4; }
+        
+        #slide-1 .slide-title { @apply font-heading-s1 text-6xl font-black uppercase tracking-tighter text-gray-900 mb-10; }
+        #slide-1 .slide-subheading { @apply font-heading-s1 text-3xl font-bold text-accent-blue-s1 mb-4; }
+        #slide-1 .slide-body { @apply font-body-s1 text-2xl font-normal text-gray-700 space-y-4; }
+        #slide-13 .font-heading { @apply font-heading-dark; }
+        #slide-13 .font-body { @apply font-body-dark; }
+
+        .transition-overlay { @apply fixed top-0 left-0 w-full h-full; pointer-events: none; z-index: 9990; }
+        #transition-overlay-wipe { z-index: 9999; background: #00BFFF; transform: skewY(10deg) scale(1, 1.3); transform-origin: 0 0; opacity: 0; transition: transform 0.6s cubic-bezier(0.83, 0, 0.17, 1), opacity 0.6s cubic-bezier(0.83, 0, 0.17, 1); }
+        #transition-overlay-wipe.in { transform: skewY(10deg) scale(1, 1.3) translateX(0%); opacity: 1; }
+        #transition-overlay-wipe.out { transform: skewY(10deg) scale(1, 1.3) translateX(100%); opacity: 1; transform-origin: 0 0; }
+        #transition-overlay-fade { z-index: 9998; background: #000; opacity: 0; transition: opacity 0.4s ease-in-out; }
+        #transition-overlay-blinds { z-index: 9997; @apply flex; }
+        .blind { flex-grow: 1; background: #000; transform-origin: center; transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1); transform: scaleY(0); }
+        #transition-overlay-matrix { z-index: 9996; @apply grid grid-cols-10 grid-rows-10; }
+        .matrix-cell { background: #000; opacity: 0; transition: opacity 0.1s ease-in, transform 0.1s ease-in; transform: scale(0); }
+        #transition-overlay-iris { z-index: 9995; background: #000; clip-path: circle(0% at 50% 50%); transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+        #transition-overlay-iris.in { clip-path: circle(150% at 50% 50%); }
+        #transition-overlay-iris.out { clip-path: circle(0% at 50% 50%); }
+
+        .content-card { opacity: 0; }
+        .s4-starfall-canvas { @apply absolute top-0 left-0 w-full h-full z-0 rounded-lg; pointer-events: none; }
+        
+        .s5-card { @apply p-8 rounded-lg border bg-gray-900/40 backdrop-blur-md; @apply transition-all duration-300 ease-out; border-color: theme('colors.s5-accent1/30'); box-shadow: 0 0 15px theme('colors.s5-accent1/10'); pointer-events: auto; }
+        .s5-card:hover { @apply scale-105; border-color: theme('colors.s5-accent2'); box-shadow: 0 0 30px theme('colors.s5-accent2/50'); }
+        .s5-card h3 { @apply font-s5-heading text-4xl font-bold uppercase text-s5-accent1; text-shadow: 0 0 10px theme('colors.s5-accent1/50'); }
+        .s5-card.alt-color h3 { @apply text-s5-accent2; text-shadow: 0 0 10px theme('colors.s5-accent2/50'); }
+        .s5-card p { @apply font-s5-body text-2xl text-purple-200 mt-4; }
+
+        .s6-accordion-item { @apply border-l-4 transition-all duration-300 ease-in-out; border-color: theme('colors.theme-cyan/30'); pointer-events: auto; }
+        .s6-accordion-header { @apply flex justify-between items-center cursor-pointer p-6 transition-all duration-300; @apply font-s5-heading text-3xl font-bold text-theme-cyan/70 uppercase tracking-wide; }
+        .s6-accordion-header:hover { @apply text-theme-cyan bg-theme-cyan/10; }
+        .s6-accordion-content { @apply max-h-0 overflow-hidden transition-all duration-500 ease-in-out; @apply font-body-dark text-3xl text-cyan-100 pl-8 pr-6 pb-0; }
+        .s6-accordion-icon { @apply transition-transform duration-500; transform: rotate(0deg); }
+        .s6-accordion-item.active { border-color: theme('colors.theme-cyan'); }
+        .s6-accordion-item.active .s6-accordion-header { @apply text-theme-cyan bg-theme-cyan/10; }
+        .s6-accordion-item.active .s6-accordion-content { @apply max-h-52 pb-6; }
+        .s6-accordion-item.active .s6-accordion-icon { transform: rotate(180deg); }
+
+        .s7-card-container { @apply flex justify-around gap-8 text-left; perspective: 1500px; pointer-events: auto; }
+        .s7-card { @apply w-2/5 p-10 rounded-lg border bg-gray-900/50 backdrop-blur-md; @apply transition-all duration-100 ease-out; border-color: theme('colors.s7-accent1/30'); box-shadow: 0 0 20px theme('colors.s7-accent1/10'); transform-style: preserve-3d; }
+        .s7-card h3 { @apply font-s7-heading text-4xl font-bold uppercase text-s7-accent1 mb-6; text-shadow: 0 0 10px theme('colors.s7-accent1/50'); }
+        .s7-card p { @apply font-s7-body text-3xl text-yellow-100 italic; }
+        .s7-card strong { @apply font-bold not-italic text-yellow-50; }
+
+        .s8-focus-container { @apply flex justify-center gap-8 w-full max-w-7xl; pointer-events: none; }
+        .s8-card { @apply w-1/2 p-10 rounded-lg border bg-gray-900/50 backdrop-blur-md; @apply transition-all duration-500 ease-in-out; border-color: theme('colors.s8-accent1/30'); box-shadow: 0 0 20px theme('colors.s8-accent1/10'); pointer-events: auto; transform: scale(0.95); opacity: 0.7; }
+        .s8-card.active { transform: scale(1.05); opacity: 1; border-color: theme('colors.s8-accent1'); box-shadow: 0 0 30px theme('colors.s8-accent1/50'); }
+        .s8-card h3 { @apply font-s89-heading text-4xl font-bold uppercase text-s8-accent1 mb-6; text-shadow: 0 0 10px theme('colors.s8-accent1/50'); }
+        .s8-card p { @apply font-s89-body text-3xl text-pink-100; }
+
+        .s9-container { @apply flex justify-center gap-8 w-full max-w-7xl h-[500px]; }
+        .s9-hotspot-list { @apply w-2/5 text-left space-y-4; pointer-events: auto; }
+        .s9-hotspot-list li { @apply font-s89-heading text-4xl uppercase p-4 border-l-4; @apply text-s9-accent2/90 border-s9-accent1/30; @apply transition-all duration-300 ease-out cursor-pointer; }
+        .s9-hotspot-list li.active, .s9-hotspot-list li:hover { @apply text-gray-900; @apply border-s9-accent1 scale-105; text-shadow: 0 0 10px theme('colors.s9-accent2/50'); background-color: theme('colors.s9-accent1'); }
+        .s9-display-panel { @apply w-3/5 h-full p-10 rounded-lg border bg-gray-900/50 backdrop-blur-md text-left; border-color: theme('colors.s9-accent1/30'); box-shadow: 0 0 20px theme('colors.s9-accent1/10'); }
+        .s9-display-content { @apply font-s89-body text-3xl text-orange-100; display: none; }
+        .s9-display-content.active { display: block; }
+
+        .s10-card { @apply w-full max-w-5xl p-10 bg-black/70 backdrop-blur-md text-left mx-auto; @apply border border-s10-accent1/30 rounded-lg; box-shadow: 0 0 20px theme('colors.s10-accent1/40'); pointer-events: auto; }
+        .s10-card h3 { @apply font-s10-heading text-4xl font-bold uppercase text-s10-accent1 mb-6; text-shadow: 0 0 15px theme('colors.s10-accent1/70'); }
+        .s10-card li { @apply font-s10-body text-4xl text-s10-accent2 tracking-wider; }
+        .s10-list li { @apply transition-all duration-300 ease-out p-2 border-l-4 border-transparent; opacity: 0.9; }
+        .s10-list li:hover { opacity: 1; color: #FFFFFF; border-color: theme('colors.s10-accent1'); text-shadow: 0 0 10px theme('colors.s10-accent2/80'); background-color: theme('colors.s10-accent1/20'); }
+
+        .s11-card { @apply p-8 rounded-lg border-t-4 bg-gray-900/50 backdrop-blur-md text-left; @apply transition-all duration-300 ease-out; transform: translateZ(0); pointer-events: auto; }
+        .s11-card:hover { transform: translateZ(20px); }
+        .s11-card.success { border-color: theme('colors.theme-success'); box-shadow: 0 0 20px theme('colors.theme-success/20'); }
+        .s11-card.success:hover { box-shadow: 0 10px 40px theme('colors.theme-success/30'); }
+        .s11-card.failure { border-color: theme('colors.theme-failure'); box-shadow: 0 0 20px theme('colors.theme-failure/20'); }
+        .s11-card.failure:hover { box-shadow: 0 10px 40px theme('colors.theme-failure/30'); }
+        .s11-card h3 { @apply font-s11-heading text-4xl font-bold uppercase mb-4; }
+        .s11-card p { @apply font-s11-body text-2xl text-gray-300; }
+
+        .s12-new-card { @apply w-full max-w-6xl p-10 border border-s12-accent-gold/30 bg-s12-bg/80 backdrop-blur-sm rounded-xl; box-shadow: 0 0 40px theme('colors.s12-accent-gold/20'); pointer-events: auto; }
+        .s12-new-tabs { @apply flex justify-center gap-4 md:gap-10 mb-8 border-b-2 border-s12-accent-gold/50; pointer-events: auto; }
+        .s12-new-tab { @apply font-s12-heading text-2xl md:text-3xl font-bold uppercase p-4 cursor-pointer transition-all duration-300; color: theme('colors.s12-panel-text'); border-bottom: 4px solid transparent; text-shadow: 0 0 5px theme('colors.s12-panel-text/50'); }
+        .s12-new-tab.active { color: #FFFFFF; border-bottom-color: theme('colors.s12-accent-gold'); text-shadow: 0 0 15px theme('colors.s12-accent-gold'); background-color: theme('colors.s12-accent-gold/10'); }
+        .s12-new-display-panel { @apply text-center h-48 flex items-center justify-center; }
+        .s12-new-content { @apply font-s12-body text-3xl md:text-4xl text-s12-panel-text italic leading-relaxed; display: none; }
+        .s12-new-content.active { display: block; animation: fade-in-up 0.5s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-black">
+
+    <section class="slide" id="slide-1">
+        <canvas id="bloom-canvas" class="interactive-canvas"></canvas>
+        <div class="slide-content z-10">
+            <h1 class="font-heading-s1 font-black text-6xl md:text-8xl tracking-tighter uppercase text-gray-900">Influence of Culture</h1>
+            <h1 class="font-heading-s1 font-black text-6xl md:text-8xl tracking-tighter uppercase text-accent-blue-s1" style="text-shadow: 0 0 5px rgba(59, 130, 246, 0.5)">on Consumer Behaviour</h1>
+            <p class="font-body-s1 text-3xl mt-12 text-gray-700 font-light">Prof. Dikhita Das</p>
+        </div>
+    </section>
+
+    <section class="slide" id="slide-2">
+        <canvas id="nebula-canvas-2" class="interactive-canvas opacity-70"></canvas>
+        <div class="slide-content z-10 w-full">
+            <h2 class="slide-title">Meet the Team</h2>
+            <div class="w-full flex justify-center items-center" style="perspective: 3000px;">
+                <div id="carousel-container" class="relative w-96 h-96" style="transform-style: preserve-3d; transform: rotateX(10deg);"></div>
+            </div>
+            <div id="team-list-carousel" class="hidden">
+                <div data-name="Akkshhej Rawatt" data-role="OG"></div>
+                <div data-name="Divyansh Gupta" data-role="Guardian of the Group's Sanity"></div>
+                <div data-name="Giriraj Agarwal" data-role="Interactive Design Expert"></div>
+                <div data-name="Aditya Agarwal" data-role="Content Creator"></div>
+                <div data-name="Akshar Jain" data-role="Content Validator"></div>
+                <div data-name="Vansh Mehta" data-role="Last Minute Vibe Checker"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" id="slide-3">
+        <canvas id="s3-wave-canvas" class="interactive-canvas"></canvas> 
+        <div class="slide-content z-20 @apply flex items-center justify-center h-full;"> 
+            <div class="content-card max-w-5xl rounded-2xl border border-s3-accent-hot/30 bg-black/40 p-16 shadow-2xl text-center" style="backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2);" data-animate="s3-card-reveal">
+                <h2 class="font-s3-heading text-7xl font-bold uppercase tracking-wider text-s3-accent-hot mb-12" style="text-shadow: 0 0 20px theme('colors.s3-accent-hot/50')">The Core Question</h2>
+                <p class="font-s3-body text-4xl italic text-gray-100 mt-8 leading-snug content-card" data-animate="fade-in-up" style="animation-delay: 0.3s;">"How individuals select, buy, use, and dispose of goods and services to satisfy their needs."</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" id="slide-4">
+        <canvas id="canvas-4" class="interactive-canvas opacity-60"></canvas>
+        <div class="slide-content z-10 @apply flex items-center justify-center h-full;"> 
+            <div>
+                <h2 class="font-s3-heading text-7xl font-bold uppercase tracking-wider text-s4-main-glow content-card mb-16" data-animate="fade-in-up" style="text-shadow: 0 0 15px theme('colors.s4-main-glow');">What is Culture?</h2>
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="content-card group relative rounded-lg border border-s4-card-border bg-s4-card-bg p-8 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out hover:scale-105" data-animate="fade-in-up" style="animation-delay: 0.2s;" onmouseenter="this.style.boxShadow = '0 0 30px 5px ' + tailwind.config.theme.extend.colors['s4-hover-glow']" onmouseleave="this.style.boxShadow = '0 0 15px rgba(74, 222, 128, 0.1)'">
+                        <canvas class="s4-starfall-canvas"></canvas>
+                        <div class="absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100" style="background: radial-gradient(circle at center, rgba(139, 92, 246, 0.4) 0%, transparent 60%);"></div>
+                        <h3 class="font-heading-dark text-3xl font-bold uppercase text-s4-main-glow relative z-10" style="text-shadow: 0 0 10px theme('colors.s4-main-glow/70');">Shared System</h3>
+                        <p class="font-s4-body text-xl text-gray-300 mt-4 relative z-10">The collective values, beliefs, customs, and behaviors of a group.</p>
+                    </div>
+                    <div class="content-card group relative rounded-lg border border-s4-card-border bg-s4-card-bg p-8 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out hover:scale-105" data-animate="fade-in-up" style="animation-delay: 0.4s;" onmouseenter="this.style.boxShadow = '0 0 30px 5px ' + tailwind.config.theme.extend.colors['s4-hover-glow']" onmouseleave="this.style.boxShadow = '0 0 15px rgba(74, 222, 128, 0.1)'">
+                        <canvas class="s4-starfall-canvas"></canvas>
+                        <div class="absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100" style="background: radial-gradient(circle at center, rgba(139, 92, 246, 0.4) 0%, transparent 60%);"></div>
+                        <h3 class="font-heading-dark text-3xl font-bold uppercase text-s4-main-glow relative z-10" style="text-shadow: 0 0 10px theme('colors.s4-main-glow/70');">Social Blueprint</h3>
+                        <p class="font-s4-body text-xl text-gray-300 mt-4 relative z-10">It defines what is acceptable, desirable, or taboo in a society.</p>
+                    </div>
+                    <div class="content-card group relative rounded-lg border border-s4-card-border bg-s4-card-bg p-8 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out hover:scale-105" data-animate="fade-in-up" style="animation-delay: 0.6s;" onmouseenter="this.style.boxShadow = '0 0 30px 5px ' + tailwind.config.theme.extend.colors['s4-hover-glow']" onmouseleave="this.style.boxShadow = '0 0 15px rgba(74, 222, 128, 0.1)'">
+                        <canvas class="s4-starfall-canvas"></canvas>
+                        <div class="absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100" style="background: radial-gradient(circle at center, rgba(139, 92, 246, 0.4) 0%, transparent 60%);"></div>
+                        <h3 class="font-heading-dark text-3xl font-bold uppercase text-s4-main-glow relative z-10" style="text-shadow: 0 0 10px theme('colors.s4-main-glow/70');">Direct Influence</h3>
+                        <p class="font-s4-body text-xl text-gray-300 mt-4 relative z-10">Shapes our lifestyles, communication patterns, and buying decisions.</p>
+                    </div>
+                    <div class="content-card group relative rounded-lg border border-s4-card-border bg-s4-card-bg p-8 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out hover:scale-105" data-animate="fade-in-up" style="animation-delay: 0.8s;" onmouseenter="this.style.boxShadow = '0 0 30px 5px ' + tailwind.config.theme.extend.colors['s4-hover-glow']" onmouseleave="this.style.boxShadow = '0 0 15px rgba(74, 222, 128, 0.1)'">
+                        <canvas class="s4-starfall-canvas"></canvas>
+                        <div class="absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100" style="background: radial-gradient(circle at center, rgba(139, 92, 246, 0.4) 0%, transparent 60%);"></div>
+                        <h3 class="font-heading-dark text-3xl font-bold uppercase text-s4-main-glow relative z-10" style="text-shadow: 0 0 10px theme('colors.s4-main-glow/70');">Example</h3>
+                        <p class="font-s4-body text-xl text-gray-300 mt-4 relative z-10">In India, a high value on tradition leads to a preference for ethnic clothing during festivals.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" id="slide-5">
+        <canvas id="canvas-5" class="interactive-canvas opacity-50"></canvas>
+        <div class="slide-content z-10 @apply flex items-center justify-center h-full;"> 
+            <div>
+                <h2 class="font-s5-heading text-7xl font-bold uppercase tracking-wider text-s5-accent1 content-card mb-16" data-animate="fade-in-up" style="text-shadow: 0 0 15px theme('colors.s5-accent1/70');">Key Characteristics of Culture</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto text-left">
+                    <div class="s5-card content-card" data-animate="fade-in-up" style="animation-delay: 0.2s;">
+                        <h3>Learned & Shared</h3>
+                        <p>Culture is not innate; it is learned from family and society and passed between generations.</p>
+                    </div>
+                    <div class="s5-card alt-color content-card" data-animate="fade-in-up" style="animation-delay: 0.4s;">
+                        <h3>Adaptive</h3>
+                        <p>Culture is not static. It changes over time with social progress, new ideas, and technology.</p>
+                    </div>
+                    <div class="s5-card content-card" data-animate="fade-in-up" style="animation-delay: 0.6s;">
+                        <h3>Dynamic</h3>
+                        <p>It continuously evolves, especially in a globalized world with constant cross-cultural interaction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="slide" id="slide-6">
+        <canvas id="canvas-6" class="interactive-canvas opacity-60"></canvas>
+        <div class="slide-content z-20 @apply flex items-center justify-center h-full;"> 
+            <div>
+                <h2 class="slide-title text-theme-cyan content-card" data-animate="fade-in-up">The 5 Key Elements of Culture</h2>
+                <div class="floating-card max-w-4xl text-left content-card" data-animate="fade-in-up" style="animation-delay: 0.2s;">
+                    <div id="s6-accordion-container" class="space-y-4">
+                        <div class="s6-accordion-item">
+                            <h3 class="s6-accordion-header"><span>Values & Beliefs</span><span class="s6-accordion-icon">▼</span></h3>
+                            <div class="s6-accordion-content"><p>Core principles that define what is right, wrong, desirable, or important in a society.</p></div>
+                        </div>
+                        <div class="s6-accordion-item">
+                            <h3 class="s6-accordion-header"><span>Customs & Traditions</span><span class="s6-accordion-icon">▼</span></h3>
+                            <div class="s6-accordion-content"><p>Established rituals, celebrations, and lifestyle habits that are passed down through generations.</p></div>
+                        </div>
+                        <div class="s6-accordion-item">
+                            <h3 class="s6-accordion-header"><span>Language & Communication</span><span class="s6-accordion-icon">▼</span></h3>
+                            <div class="s6-accordion-content"><p>The shared system of communication that affects branding, slogans, and advertising messages.</p></div>
+                        </div>
+                        <div class="s6-accordion-item">
+                            <h3 class="s6-accordion-header"><span>Religion</span><span class="s6-accordion-icon">▼</span></h3>
+                            <div class="s6-accordion-content"><p>Influences moral values, food preferences (e.g., kosher, halal), clothing choices, and holidays.</p></div>
+                        </div>
+                        <div class="s6-accordion-item">
+                            <h3 class="s6-accordion-header"><span>Social Norms & Roles</span><span class="s6-accordion-icon">▼</span></h3>
+                            <div class="s6-accordion-content"><p>Unwritten rules that guide "proper" consumption behavior, including family roles and status symbols.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="slide" id="slide-7">
+        <canvas id="canvas-7" class="interactive-canvas opacity-70"></canvas>
+        <div class="slide-content z-10 @apply flex items-center justify-center h-full;"> 
+            <div>
+                <h2 class="slide-title text-s7-accent1 content-card font-s7-heading" data-animate="fade-in-up">Hofstede's Cultural Dimensions</h2>
+                <div class="s7-card-container content-card" data-animate="fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="s7-card">
+                        <h3>Individualism vs. Collectivism</h3>
+                        <p>Focuses on "I" vs. "We".<br><strong>Individualist</strong> cultures value personal goals and uniqueness.<br><br><strong>Marketing Implication:</strong> Ads should emphasize freedom & personal achievement.</p>
+                    </div>
+                    <div class="s7-card">
+                        <h3>Power Distance</h3>
+                        <p>The acceptance of hierarchy and unequal power distribution.<br><br><strong>Marketing Implication:</strong> In high-power-distance cultures, luxury brands can emphasize status and exclusivity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="slide" id="slide-8">
+        <canvas id="canvas-8" class="interactive-canvas opacity-60"></canvas>
+        <div class="slide-content z-20 @apply flex items-center justify-center h-full;"> 
+            <div>
+                <h2 class="slide-title text-s8-accent1 content-card font-s89-heading" data-animate="fade-in-up">Hofstede's Dimensions (Cont.)</h2>
+                <div id="s8-focus-container" class="s8-focus-container content-card" data-animate="fade-in-up" style="animation-delay: 0.2s;">
+                    <div id="s8-card-1" class="s8-card">
+                        <h3>Uncertainty Avoidance</h3>
+                        <p>A society's tolerance for ambiguity.<br><br><strong>Marketing Implication:</strong> High-avoidance cultures prefer "safe" choices and warranties.</p>
+                    </div>
+                    <div id="s8-card-2" class="s8-card">
+                        <h3>Masculinity vs. Femininity</h3>
+                        <p><strong>Masculine</strong> cultures value competition and success.<br><br><strong>Feminine</strong> cultures value cooperation and quality of life.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="slide" id="slide-9">
+        <canvas id="canvas-9" class="interactive-canvas opacity-50"></canvas>
+        <div class="slide-content z-20 @apply flex items-center justify-center h-full;"> 
+            <div class="w-full">
+                <h2 class="slide-title text-s9-accent1 content-card font-s89-heading" data-animate="fade-in-up">Subcultures & Niche Marketing</h2>
+                <div class="s9-container content-card" data-animate="fade-in-up" style="animation-delay: 0.2s;">
+                    <ul class="s9-hotspot-list">
+                        <li id="s9-hotspot-1" class="s9-hotspot active">1. Targeted Products</li>
+                        <li id="s9-hotspot-2" class="s9-hotspot">2. Deep Connection</li>
+                        <li id="s9-hotspot-3" class="s9-hotspot">3. Examples</li>
+                    </ul>
+                    <div class="s9-display-panel">
+                        <div id="s9-content-1" class="s9-display-content active">
+                            <h3 class="font-s89-heading text-s9-accent1 text-4xl mb-4">Targeted Products</h3>
+                            <p>A "subculture" is a group within a larger culture with distinct values. Marketers can create customized products for them.</p>
+                        </div>
+                        <div id="s9-content-2" class="s9-display-content">
+                            <h3 class="font-s89-heading text-s9-accent1 text-4xl mb-4">Deep Connection</h3>
+                            <p>Using specific language and symbols builds a deep emotional connection and sense of belonging.</p>
+                        </div>
+                        <div id="s9-content-3" class="s9-display-content">
+                            <h3 class="font-s89-heading text-s9-accent1 text-4xl mb-4">Examples</h3>
+                            <p><strong>Regional:</strong> Brands offering spicier food options in South India.<br><br><strong>Hobby:</strong> Gaming communities and specific hardware.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="slide" id="slide-10">
+        <canvas id="canvas-10" class="interactive-canvas opacity-60"></canvas>
+        <div class="slide-content z-20 @apply flex items-center justify-center h-full;"> 
+            <div>
+                <h2 class="slide-title text-s10-accent1 content-card font-s10-heading" data-animate="fade-in-up" style="text-shadow: 0 0 20px theme('colors.s10-accent1/50');">Cross-Cultural Marketing</h2>
+                <div class="s10-card content-card" data-animate="fade-in-up" style="animation-delay: 0.2s;">
+                    <h3 class="font-s10-heading">The Global-Local Challenge</h3>
+                    <ul class="font-s10-body space-y-6 mt-6 s10-list">
+                        <li><strong class="text-white">Globalization</strong> means brands operate in many cultures at once.</li>
+                        <li><strong class="text-white">Mistakes</strong> in understanding can lead to brand damage.</li>
+                        <li><strong class="text-white">Adaptation</strong> of products and promotion is essential for success.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="slide" id="slide-11">
+        <canvas id="canvas-11" class="interactive-canvas opacity-20"></canvas>
+        <div class="slide-content z-20 @apply flex items-center justify-center h-full;" style="perspective: 1000px;"> 
+            <div>
+                <h2 class="slide-title content-card font-s11-heading" data-animate="fade-in-up">Case Studies: Adaptation vs. Misstep</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="s11-card success content-card" data-animate="flip-in-x" style="animation-delay: 0.2s;">
+                        <h3 class="text-theme-success">Success: McDonald's</h3>
+                        <p>In India, they adapted to local tastes and religious norms (no beef) by offering vegetarian options like McAloo Tikki.</p>
+                    </div>
+                    <div class="s11-card success content-card" data-animate="flip-in-x" style="animation-delay: 0.4s;">
+                        <h3 class="text-theme-success">Success: Nike</h3>
+                        <p>Nike addressed a cultural need by designing the Pro Hijab, empowering Muslim female athletes.</p>
+                    </div>
+                    <div class="s11-card failure content-card" data-animate="flip-in-x" style="animation-delay: 0.6s;">
+                        <h3 class="text-theme-failure">Failure: Pepsi</h3>
+                        <p>In China, "Come Alive" was translated as "Pepsi brings your ancestors back from the dead."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="slide" id="slide-12">
+        <canvas id="canvas-12" class="interactive-canvas"></canvas>
+        <div class="slide-content text-white z-20 @apply flex items-center justify-center h-full;"> 
+            <div class="w-full flex flex-col items-center">
+                <h2 class="slide-title text-s12-accent-gold content-card font-s12-heading" data-animate="fade-in-up" style="text-shadow: 0 0 20px theme('colors.s12-accent-gold/50');">Key Takeaways</h2>
+                <div class="s12-new-card content-card" data-animate="fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="s12-new-tabs">
+                        <div id="s12-tab-1" data-target="s12-content-1" class="s12-new-tab active">Culture is Key</div>
+                        <div id="s12-tab-2" data-target="s12-content-2" class="s12-new-tab">Connection</div>
+                        <div id="s12-tab-3" data-target="s12-content-3" class="s12-new-tab">Global-Local</div>
+                    </div>
+                    <div class="s12-new-display-panel">
+                        <div id="s12-content-1" class="s12-new-content active">Culture is a powerful, non-negotiable influence on all aspects of consumer behaviour.</div>
+                        <div id="s12-content-2" class="s12-new-content">Understanding deep-seated cultural values is the key to connecting emotionally with an audience.</div>
+                        <div id="s12-content-3" class="s12-new-content">Global brands must "think global, act local." Adaptation is not optional; it is essential for survival.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" id="slide-13" style="background-color: #000000;">
+        <div id="bg-12" class="animated-bg" style="background-color: #000000;"></div>
+        <canvas id="starfield-canvas" class="interactive-canvas"></canvas>
+        <div class="slide-content text-white text-center z-20"> 
+            <h2 class="font-heading-dark font-bold text-6xl md:text-8xl text-white" style="text-shadow: 0 0 20px #fff;">Conclusion</h2>
+            <p class="font-body-dark text-4xl mt-16 text-gray-100 opacity-90">Brands that respect, understand, and adapt to cultural differences build the strongest connections.</p>
+            <p class="font-heading-dark text-5xl italic mt-16 text-white">"To understand the consumer, you must first understand their culture."</p>
+            <p class="font-body-dark text-4xl mt-24 text-gray-200 opacity-80">Thank You.</p>
+        </div>
+    </section>
+
+    <div id="nav-prev" class="nav-arrow"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></div>
+    <div id="nav-next" class="nav-arrow"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></div>
+    
+    <div id="transition-overlay-wipe" class="transition-overlay"></div>
+    <div id="transition-overlay-fade" class="transition-overlay"></div>
+    <div id="transition-overlay-blinds" class="transition-overlay"></div>
+    <div id="transition-overlay-matrix" class="transition-overlay"></div>
+    <div id="transition-overlay-iris" class="transition-overlay"></div>
+
+    <script>
+        (function() {
+            document.addEventListener('DOMContentLoaded', () => {
+                const slides = document.querySelectorAll('.slide');
+                const prevButton = document.getElementById('nav-prev');
+                const nextButton = document.getElementById('nav-next');
+                let currentSlide = 0;
+                let isTransitioning = false;
+                const wipeOverlay = document.getElementById('transition-overlay-wipe');
+                const fadeOverlay = document.getElementById('transition-overlay-fade');
+                const blindsOverlay = document.getElementById('transition-overlay-blinds');
+                const matrixOverlay = document.getElementById('transition-overlay-matrix');
+                const irisOverlay = document.getElementById('transition-overlay-iris');
+                
+                function setupTransitions() {
+                    if (blindsOverlay.children.length === 0) { for (let i = 0; i < 10; i++) { const blind = document.createElement('div'); blind.className = 'blind'; blindsOverlay.appendChild(blind); } }
+                    if (matrixOverlay.children.length === 0) { for (let i = 0; i < 100; i++) { const cell = document.createElement('div'); cell.className = 'matrix-cell'; cell.style.transform = 'scale(1)'; matrixOverlay.appendChild(cell); } }
+                }
+                setupTransitions();
+
+                function showSlide(newIndex, isNext) {
+                    if (isTransitioning || newIndex === currentSlide) return;
+                    isTransitioning = true;
+                    if (newIndex < 0) { newIndex = slides.length - 1; } else if (newIndex >= slides.length) { newIndex = 0; }
+                    const oldIndex = currentSlide; const oldSlide = slides[oldIndex]; const newSlide = slides[newIndex];
+                    currentSlide = newIndex;
+                    stopAllSlideAnimations(); startSlideAnimation(newIndex);
+                    
+                    if (oldIndex === 0 && newIndex === 1) runBlindsTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['transition-1-2'], 'vertical');
+                    else if (oldIndex === 1 && newIndex === 0) runFadeTransition(oldSlide, newSlide, '#000000');
+                    else if (oldIndex === 1 && newIndex === 2) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['s3-accent-hot'], 'random');
+                    else if (oldIndex === 2 && newIndex === 1) runBlindsTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['transition-3-2'], 'horizontal');
+                    else if (oldIndex === 2 && newIndex === 3) runWipeTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['s4-main-glow'], isNext);
+                    else if (oldIndex === 3 && newIndex === 2) runWipeTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['s3-accent-hot'], isNext);
+                    else if (oldIndex === 3 && newIndex === 4) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-purple'], 'left-to-right');
+                    else if (oldIndex === 4 && newIndex === 3) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['s4-main-glow'], 'center-out');
+                    else if (oldIndex === 4 && newIndex === 5) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-cyan'], 'top-to-bottom');
+                    else if (oldIndex === 5 && newIndex === 4) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-purple'], 'bottom-to-top');
+                    else if (oldIndex === 5 && newIndex === 6) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-gold'], 'diagonal-tr-bl');
+                    else if (oldIndex === 6 && newIndex === 5) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-cyan'], 'diagonal-bl-tr');
+                    else if (oldIndex === 6 && newIndex === 7) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-magenta'], 'corner-in');
+                    else if (oldIndex === 7 && newIndex === 6) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-gold'], 'corner-out');
+                    else if (oldIndex === 7 && newIndex === 8) runBlindsTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-orange'], 'shutter-vertical');
+                    else if (oldIndex === 8 && newIndex === 7) runBlindsTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-magenta'], 'shutter-vertical');
+                    else if (oldIndex === 8 && newIndex === 9) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['s10-accent1'], 'pixelate'); 
+                    else if (oldIndex === 9 && newIndex === 8) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-orange'], 'pixelate');
+                    else if (oldIndex === 9 && newIndex === 10) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-success'], 'checkerboard');
+                    else if (oldIndex === 10 && newIndex === 9) runMatrixTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['s10-accent1'], 'checkerboard');
+                    else if (oldIndex === 10 && newIndex === 11) runIrisTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['s12-accent-gold']); 
+                    else if (oldIndex === 11 && newIndex === 10) runIrisTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['theme-success']);
+                    else if (oldIndex === 11 && newIndex === 12) runFadeTransition(oldSlide, newSlide, tailwind.config.theme.extend.colors['s12-bg']);
+                    else if (oldIndex === 12 && newIndex === 11) runFadeTransition(oldSlide, newSlide, '#141100');
+                    else runWipeTransition(oldSlide, newSlide, '#00BFFF', isNext); 
+                }
+
+                function runWipeTransition(oldSlide, newSlide, color, isNext) {
+                    const overlay = wipeOverlay; overlay.style.background = color; const duration = 600; 
+                    if (isNext) { overlay.style.transformOrigin = '0 0'; overlay.classList.remove('out'); overlay.classList.add('in'); } 
+                    else { overlay.style.transformOrigin = '100% 100%'; overlay.classList.remove('in'); overlay.classList.add('out'); }
+                    overlay.style.opacity = '1';
+                    setTimeout(() => {
+                        oldSlide.classList.remove('active'); newSlide.classList.add('active'); triggerContentAnimations(newSlide);
+                        if (isNext) { overlay.style.transformOrigin = '100% 100%'; overlay.classList.remove('in'); overlay.classList.add('out'); } 
+                        else { overlay.style.transformOrigin = '0 0'; overlay.classList.remove('out'); overlay.classList.add('in'); }
+                        setTimeout(() => { isTransitioning = false; overlay.style.transform = ''; overlay.style.opacity = '0'; overlay.classList.remove('in', 'out'); }, duration);
+                    }, duration);
+                }
+
+                function runFadeTransition(oldSlide, newSlide, color) {
+                    const overlay = fadeOverlay; overlay.style.background = color; const duration = 500;
+                    overlay.style.transition = `opacity ${duration}ms ease-in-out`; overlay.style.opacity = '1';
+                    setTimeout(() => {
+                        oldSlide.classList.remove('active'); newSlide.classList.add('active'); triggerContentAnimations(newSlide);
+                        overlay.style.opacity = '0';
+                        setTimeout(() => { isTransitioning = false; }, duration);
+                    }, duration);
+                }
+
+                function runBlindsTransition(oldSlide, newSlide, color, direction) {
+                    const overlay = blindsOverlay; const duration = 500;
+                    const blinds = overlay.querySelectorAll('.blind'); const mid = Math.floor(blinds.length / 2);
+                    let isHorizontal = (direction === 'horizontal' || direction === 'shutter-horizontal');
+                    overlay.style.flexDirection = isHorizontal ? 'row' : 'column';
+                    if (direction === 'shutter-vertical') overlay.style.flexDirection = 'column';
+                    
+                    blinds.forEach((blind, i) => {
+                        blind.style.background = color;
+                        let transformIn = 'scaleY(1)', transformOut = 'scaleY(0)', originIn = 'top', originOut = 'bottom', delay = i * 40;
+                        if (direction === 'horizontal') { transformIn = 'scaleX(1)'; transformOut = 'scaleX(0)'; originIn = 'left'; originOut = 'right'; } 
+                        else if (direction === 'shutter-horizontal') { transformIn = 'scaleX(1)'; transformOut = 'scaleX(0)'; originIn = (i < mid) ? 'right' : 'left'; originOut = (i < mid) ? 'right' : 'left'; delay = Math.abs(i - mid) * 40; } 
+                        else if (direction === 'shutter-vertical') { transformIn = 'scaleY(1)'; transformOut = 'scaleY(0)'; originIn = (i < mid) ? 'bottom' : 'top'; originOut = (i < mid) ? 'bottom' : 'top'; delay = Math.abs(i - mid) * 40; }
+                        blind.style.transform = transformOut; blind.style.transformOrigin = originIn;
+                        setTimeout(() => { blind.style.transition = 'transform 0.5s cubic-bezier(0.7, 0, 0.3, 1)'; blind.style.transform = transformIn; }, delay);
+                    });
+                    let totalInDuration = duration + (blinds.length * 40);
+                    if (direction === 'shutter-horizontal' || direction === 'shutter-vertical') totalInDuration = duration + (mid * 40);
+
+                    setTimeout(() => {
+                        oldSlide.classList.remove('active'); newSlide.classList.add('active'); triggerContentAnimations(newSlide);
+                        blinds.forEach((blind, i) => {
+                            let transformOut = 'scaleY(0)', originOut = 'bottom', delay = i * 40;
+                            if (direction === 'horizontal') { transformOut = 'scaleX(0)'; originOut = 'right'; } 
+                            else if (direction === 'shutter-horizontal') { transformOut = 'scaleX(0)'; originOut = (i < mid) ? 'left' : 'right'; delay = Math.abs(i - mid) * 40; } 
+                            else if (direction === 'shutter-vertical') { transformOut = 'scaleY(0)'; originOut = (i < mid) ? 'top' : 'bottom'; delay = Math.abs(i - mid) * 40; }
+                            setTimeout(() => { blind.style.transformOrigin = originOut; blind.style.transform = transformOut; }, delay);
+                        });
+                        setTimeout(() => { isTransitioning = false; blinds.forEach(blind => { blind.style.transformOrigin = 'center'; blind.style.transition = 'none'; }); }, totalInDuration);
+                    }, totalInDuration);
+                }
+                
+                function runMatrixTransition(oldSlide, newSlide, color, direction) {
+                    const overlay = matrixOverlay; const cells = overlay.querySelectorAll('.matrix-cell');
+                    const duration = 500; const numCols = 10; const numRows = 10; let maxDelay = 0;
+                    cells.forEach((cell, i) => {
+                        cell.style.background = color; cell.style.transform = 'scale(0)'; cell.style.opacity = '0';
+                        let delay = 0; const row = Math.floor(i / numCols); const col = i % numCols;
+                        if (direction === 'left-to-right') delay = (col + row) * 30;  
+                        else if (direction === 'center-out') { const dist = Math.sqrt(Math.pow(col - (numCols/2 - 0.5), 2) + Math.pow(row - (numRows/2 - 0.5), 2)); delay = dist * 50; } 
+                        else if (direction === 'top-to-bottom') delay = row * 40;  
+                        else if (direction === 'bottom-to-top') delay = (numRows - 1 - row) * 40;
+                        else if (direction === 'diagonal-tr-bl') delay = ((numCols - 1 - col) + row) * 30;
+                        else if (direction === 'diagonal-bl-tr') delay = (col + (numRows - 1 - row)) * 30;
+                        else if (direction === 'checkerboard') delay = ((row % 2) === (col % 2)) ? 0 : 200;
+                        else if (direction === 'pixelate') delay = D2.rand(0, 400);
+                        else if (direction === 'corner-in') { const dist = Math.max(col, row); delay = dist * 40; } 
+                        else if (direction === 'corner-out') { const dist = Math.max((numCols - 1 - col), (numRows - 1 - row)); delay = dist * 40; } 
+                        else delay = D2.rand(0, 400);
+                        if (delay > maxDelay) maxDelay = delay;
+                        setTimeout(() => { cell.style.transition = 'opacity 0.2s ease-in, transform 0.2s ease-in'; cell.style.opacity = '1'; cell.style.transform = 'scale(1)'; }, delay);
+                    });
+                    const totalInDuration = maxDelay + 200; 
+                    setTimeout(() => {
+                        oldSlide.classList.remove('active'); newSlide.classList.add('active'); triggerContentAnimations(newSlide);
+                        let maxOutDelay = 0;
+                        cells.forEach((cell, i) => {
+                            let delay = 0; const row = Math.floor(i / numCols); const col = i % numCols;
+                            if (direction === 'pixelate') delay = D2.rand(0, 400); else delay = 0; 
+                            if (delay > maxOutDelay) maxOutDelay = delay;
+                            setTimeout(() => { cell.style.opacity = '0'; cell.style.transform = (direction === 'pixelate') ? 'scale(0)' : 'scale(1)'; }, delay);
+                        });
+                        setTimeout(() => { isTransitioning = false; }, maxOutDelay + 200); 
+                    }, totalInDuration); 
+                }
+                
+                function runIrisTransition(oldSlide, newSlide, color) {
+                    const overlay = irisOverlay; overlay.style.background = color; const duration = 700; 
+                    overlay.classList.remove('out'); overlay.classList.add('in');
+                    setTimeout(() => {
+                        oldSlide.classList.remove('active'); newSlide.classList.add('active'); triggerContentAnimations(newSlide);
+                        overlay.classList.remove('in'); overlay.classList.add('out');
+                        setTimeout(() => { isTransitioning = false; }, duration);
+                    }, duration);
+                }
+
+                nextButton.addEventListener('click', () => { showSlide(currentSlide + 1, true); });
+                prevButton.addEventListener('click', () => { showSlide(currentSlide - 1, false); });
+                document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === ' ') showSlide(currentSlide + 1, true); else if (e.key === 'ArrowLeft') showSlide(currentSlide - 1, false); });
+                
+                slides[0].classList.add('active');
+                triggerContentAnimations(slides[0]); 
+                
+                let animationHandles = {};
+                function startSlideAnimation(slideIndex) {
+                    stopAllSlideAnimations();
+                    if (slideIndex === 0) runSlide1Engine();
+                    if (slideIndex === 1) runSlide2Engine();
+                    if (slideIndex === 2) runSlide3Engine();
+                    if (slideIndex === 3) runSlide4Engine();
+                    if (slideIndex === 4) runSlide5Engine(); 
+                    if (slideIndex === 5) runSlide6Engine(); 
+                    if (slideIndex === 6) runSlide7Engine(); 
+                    if (slideIndex === 7) runSlide8Engine();
+                    if (slideIndex === 8) runSlide9Engine();
+                    if (slideIndex === 10) runSlide11Engine(); 
+                    if (slideIndex === 12) runSlide13Engine(); 
+                    if (slideIndex === 9) runSlide10Engine(); 
+                    if (slideIndex === 11) runSlide12Engine(); 
+                }
+
+                function stopAllSlideAnimations() {
+                    Object.values(animationHandles).forEach(id => { if (id && id.off) { id.off(); } else if (id) { cancelAnimationFrame(id); clearInterval(id); } });
+                    animationHandles = {};
+                    const animatedElements = document.querySelectorAll('.content-card');
+                    animatedElements.forEach(el => { const animClass = el.dataset.animate; if(animClass) el.classList.remove(`animate-${animClass}`); el.style.opacity = '0'; });
+                    
+                    document.querySelectorAll('.s6-accordion-item').forEach(item => item.classList.remove('active'));
+                    document.querySelectorAll('.s7-card').forEach(card => card.style.transform = ''); 
+                    document.querySelectorAll('.s8-card').forEach(card => card.classList.remove('active'));
+                    const s9Items = document.querySelectorAll('.s9-hotspot'); s9Items.forEach(item => item.classList.remove('active'));
+                    const s9Contents = document.querySelectorAll('.s9-display-content'); s9Contents.forEach(item => item.classList.remove('active'));
+                    if(s9Items.length) s9Items[0].classList.add('active'); if(s9Contents.length) s9Contents[0].classList.add('active');
+                    const s12Tabs = document.querySelectorAll('.s12-new-tab'); s12Tabs.forEach(item => item.classList.remove('active'));
+                    const s12Contents = document.querySelectorAll('.s12-new-content'); s12Contents.forEach(item => item.classList.remove('active'));
+                    if(s12Tabs.length) s12Tabs[0].classList.add('active'); if(s12Contents.length) s12Contents[0].classList.add('active');
+                }
+
+                function triggerContentAnimations(slideElement) {
+                    const elements = slideElement.querySelectorAll('.content-card[data-animate]');
+                    elements.forEach((el) => {
+                        const animClass = `animate-${el.dataset.animate}`;
+                        el.classList.remove(animClass); el.style.opacity = '0';
+                        const delay = el.style.animationDelay || '0s';
+                        setTimeout(() => { el.classList.add(animClass); }, parseFloat(delay) * 1000);
+                    });
+                }
+                
+                const D2 = {
+                    Vec2: class {
+                        constructor(x = 0, y = 0) { this.x = x; this.y = y; }
+                        add(v) { this.x += v.x; this.y += v.y; return this; }
+                        sub(v) { this.x -= v.x; this.y -= v.y; return this; }
+                        mult(s) { this.x *= s; this.y *= s; return this; }
+                        div(s) { if(s!==0){ this.x /= s; this.y /= s; } return this; }
+                        mag() { return Math.sqrt(this.x * this.x + this.y * this.y); }
+                        magSq() { return this.x * this.x + this.y * this.y; }
+                        normalize() { let m = this.mag(); if (m > 0) this.div(m); return this; }
+                        setMag(m) { this.normalize().mult(m); return this; }
+                        limit(max) { if (this.magSq() > max * max) this.setMag(max); return this; }
+                        static sub(v1, v2) { return new D2.Vec2(v1.x - v2.x, v1.y - v2.y); }
+                        static random() { let a = Math.random() * Math.PI * 2; return new D2.Vec2(Math.cos(a), Math.sin(a)); }
+                    },
+                    rand: (min, max) => min + Math.random() * (max - min),
+                    map: (val, in_min, in_max, out_min, out_max) => (val - in_min) * (out_max - out_min) / (in_max - in_min) + out_min,
+                    lerp: (a, b, t) => a + (b - a) * t,
+                    SimplexNoise: (function() {
+                        const G2 = (3.0 - Math.sqrt(3.0)) / 6.0; const F2 = 0.5 * (Math.sqrt(3.0) - 1.0);
+                        const G3 = 1.0 / 6.0; const F3 = 1.0 / 3.0;
+                        const perm = new Uint8Array(512); const permMod12 = new Uint8Array(512);
+                        for (let i = 0; i < 512; i++) { perm[i] = Math.floor(Math.random() * 256); permMod12[i] = perm[i] % 12; }
+                        function grad2(hash, x, y) { const h = hash & 7; const u = h < 4 ? x : y; const v = h < 4 ? y : x; return ((h & 1) !== 0 ? -u : u) + ((h & 2) !== 0 ? -v : v); }
+                        function grad3(hash, x, y, z) { const h = hash & 15; const u = h < 8 ? x : y; const v = h < 4 ? y : (h === 12 || h === 14 ? x : z); return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v); }
+                        return {
+                            noise: (xin, yin) => {
+                                let n0, n1, n2; const s = (xin + yin) * F2; const i = Math.floor(xin + s); const j = Math.floor(yin + s);
+                                const t = (i + j) * G2; const X0 = i - t; const Y0 = j - t; const x0 = xin - X0; const y0 = yin - Y0;
+                                let i1, j1; (x0 > y0) ? (i1 = 1, j1 = 0) : (i1 = 0, j1 = 1);
+                                const x1 = x0 - i1 + G2; const y1 = y0 - j1 + G2; const x2 = x0 - 1.0 + 2.0 * G2; const y2 = y0 - 1.0 + 2.0 * G2;
+                                const ii = i & 255; const jj = j & 255;
+                                const gi0 = permMod12[ii + perm[jj]]; const gi1 = permMod12[ii + i1 + perm[jj + j1]]; const gi2 = permMod12[ii + 1 + perm[jj + 1]];
+                                let t0 = 0.5 - x0 * x0 - y0 * y0; if (t0 < 0) n0 = 0.0; else { t0 *= t0; n0 = t0 * t0 * grad2(gi0, x0, y0); }
+                                let t1 = 0.5 - x1 * x1 - y1 * y1; if (t1 < 0) n1 = 0.0; else { t1 *= t1; n1 = t1 * t1 * grad2(gi1, x1, y1); }
+                                let t2 = 0.5 - x2 * x2 - y2 * y2; if (t2 < 0) n2 = 0.0; else { t2 *= t2; n2 = t2 * t2 * grad2(gi2, x2, y2); }
+                                return 70.0 * (n0 + n1 + n2);
+                            },
+                            noise3D: (xin, yin, zin) => {
+                                let n0, n1, n2, n3; const s = (xin + yin + zin) * F3;
+                                const i = Math.floor(xin + s); const j = Math.floor(yin + s); const k = Math.floor(zin + s);
+                                const t = (i + j + k) * G3; const X0 = i - t; const Y0 = j - t; const Z0 = k - t;
+                                const x0 = xin - X0; const y0 = yin - Y0; const z0 = zin - Z0;
+                                let i1, j1, k1; let i2, j2, k2;
+                                if (x0 >= y0) { if (y0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 1; k2 = 0; } else if (x0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 0; k2 = 1; } else { i1 = 0; j1 = 0; k1 = 1; i2 = 1; j2 = 0; k2 = 1; } } 
+                                else { if (y0 < z0) { i1 = 0; j1 = 0; k1 = 1; i2 = 0; j2 = 1; k2 = 1; } else if (x0 < z0) { i1 = 0; j1 = 1; k1 = 0; i2 = 0; j2 = 1; k2 = 1; } else { i1 = 0; j1 = 1; k1 = 0; i2 = 1; j2 = 1; k2 = 0; } }
+                                const x1 = x0 - i1 + G3; const y1 = y0 - j1 + G3; const z1 = z0 - k1 + G3;
+                                const x2 = x0 - i2 + 2.0 * G3; const y2 = y0 - j2 + 2.0 * G3; const z2 = z0 - k2 + 2.0 * G3;
+                                const x3 = x0 - 1.0 + 3.0 * G3; const y3 = y0 - 1.0 + 3.0 * G3; const z3 = z0 - 1.0 + 3.0 * G3;
+                                const ii = i & 255; const jj = j & 255; const kk = k & 255;
+                                const gi0 = permMod12[ii + perm[jj + perm[kk]]]; const gi1 = permMod12[ii + i1 + perm[jj + j1 + perm[kk + k1]]];
+                                const gi2 = permMod12[ii + i2 + perm[jj + j2 + perm[kk + k2]]]; const gi3 = permMod12[ii + 1 + perm[jj + 1 + perm[kk + 1]]];
+                                let t0 = 0.6 - x0 * x0 - y0 * y0 - z0 * z0; if (t0 < 0) n0 = 0.0; else { t0 *= t0; n0 = t0 * t0 * grad3(gi0, x0, y0, z0); }
+                                let t1 = 0.6 - x1 * x1 - y1 * y1 - z1 * z1; if (t1 < 0) n1 = 0.0; else { t1 *= t1; n1 = t1 * t1 * grad3(gi1, x1, y1, z1); }
+                                let t2 = 0.6 - x2 * x2 - y2 * y2 - z2 * z2; if (t2 < 0) n2 = 0.0; else { t2 *= t2; n2 = t2 * t2 * grad3(gi2, x2, y2, z2); }
+                                let t3 = 0.6 - x3 * x3 - y3 * y3 - z3 * z3; if (t3 < 0) n3 = 0.0; else { t3 *= t3; n3 = t3 * t3 * grad3(gi3, x3, y3, z3); }
+                                return 32.0 * (n0 + n1 + n2 + n3);
+                            }
+                        };
+                    })()
+                };
+                
+                function runSlide1Engine() {
+                    const canvas = document.getElementById('bloom-canvas'); if (!canvas) return;
+                    const ctx = canvas.getContext('2d'); let w = canvas.width = window.innerWidth; let h = canvas.height = window.innerHeight;
+                    const particles = []; const count = 200; const mouse = { x: w/2, y: h/2, active: false };
+                    for (let i = 0; i < count; i++) {
+                        let anchor = new D2.Vec2(D2.rand(0, w), D2.rand(0, h));
+                        particles.push({ anchor: anchor, pos: new D2.Vec2(anchor.x, anchor.y), vel: new D2.Vec2(0, 0), anchorVel: D2.Vec2.random().mult(D2.rand(0.1, 0.3)), radius: D2.rand(1.5, 3), life: 0 });
+                    }
+                    function mouseMove(e) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; }
+                    function mouseOut() { mouse.active = false; }
+                    document.getElementById('slide-1').addEventListener('mousemove', mouseMove);
+                    document.getElementById('slide-1').addEventListener('mouseout', mouseOut);
+                    animationHandles[0] = { off: () => { document.getElementById('slide-1').removeEventListener('mousemove', mouseMove); document.getElementById('slide-1').removeEventListener('mouseout', mouseOut); }};
+                    function draw() {
+                        ctx.fillStyle = 'rgba(243, 244, 246, 0.1)'; ctx.fillRect(0, 0, w, h);
+                        particles.forEach((p, i) => {
+                            p.anchor.add(p.anchorVel);
+                            if (p.anchor.x < 0 || p.anchor.x > w) p.anchorVel.x *= -1; if (p.anchor.y < 0 || p.anchor.y > h) p.anchorVel.y *= -1;
+                            let distToMouse = D2.Vec2.sub(mouse, p.pos).mag();
+                            p.life = D2.lerp(p.life, (mouse.active && distToMouse < 250) ? 1.0 : 0.3, 0.1);
+                            let anchorForce = D2.Vec2.sub(p.anchor, p.pos); anchorForce.mult(0.01); p.vel.add(anchorForce);
+                            if (mouse.active && distToMouse < 250) { let mouseForce = D2.Vec2.sub(mouse, p.pos); mouseForce.setMag(D2.map(distToMouse, 0, 250, 0.5, 0)); p.vel.add(mouseForce); }
+                            p.vel.mult(0.95); p.pos.add(p.vel);
+                            if (p.life > 0.01) {
+                                ctx.fillStyle = `hsla(220, 90%, 70%, ${p.life * 0.2})`; ctx.beginPath(); ctx.arc(p.pos.x, p.pos.y, p.radius * 4, 0, Math.PI * 2); ctx.fill();
+                                ctx.fillStyle = `hsla(220, 90%, 80%, ${p.life * 1.0})`; ctx.beginPath(); ctx.arc(p.pos.x, p.pos.y, p.radius, 0, Math.PI * 2); ctx.fill();
+                            }
+                            for (let j = i + 1; j < particles.length; j++) {
+                                let other = particles[j]; let dist = D2.Vec2.sub(p.pos, other.pos).mag();
+                                if (dist < 150 && (p.life > 0.1 || other.life > 0.1)) {
+                                    let opacity = (p.life + other.life) * 0.5;
+                                    ctx.strokeStyle = `hsla(220, 90%, 70%, ${opacity * D2.map(dist, 0, 150, 0.3, 0)})`; ctx.lineWidth = 0.5;
+                                    ctx.beginPath(); ctx.moveTo(p.pos.x, p.pos.y); ctx.lineTo(other.pos.x, other.pos.y); ctx.stroke();
+                                }
+                            }
+                        });
+                        animationHandles['1_loop'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                }
+
+                function runSlide2Engine() {
+                    const canvas = document.getElementById('nebula-canvas-2'); if (!canvas) return;
+                    const ctx = canvas.getContext('2d'); let w = canvas.width = window.innerWidth; let h = canvas.height = window.innerHeight;
+                    const particles = []; for(let i=0; i<500; i++) particles.push({ x: D2.rand(-w, w), y: D2.rand(-h, h), z: D2.rand(1, w) });
+                    function draw() {
+                        ctx.fillStyle = 'rgba(0,0,0,0.1)'; ctx.fillRect(0,0,w,h); ctx.save(); ctx.translate(w/2, h/2);
+                        particles.forEach(p => {
+                            p.z -= 2; if(p.z < 1) { p.z = w; p.x = D2.rand(-w, w); p.y = D2.rand(-h, h); }
+                            let scale = 300 / p.z; let x = p.x * scale; let y = p.y * scale; let r = D2.map(p.z, 0, w, 3, 0.1);
+                            ctx.fillStyle = `hsla(280, 100%, 70%, ${D2.map(p.z, 0, w, 1, 0)})`; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+                        });
+                        ctx.restore(); animationHandles['2_bg_loop'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                    const container = document.getElementById('carousel-container'); const teamList = document.querySelectorAll('#team-list-carousel div');
+                    const angle = 360 / teamList.length; container.innerHTML = '';
+                    teamList.forEach((el, i) => {
+                        const card = document.createElement('div'); card.className = 'absolute w-64 h-80 p-6 rounded-lg shadow-xl text-center';
+                        card.style.backgroundColor = 'rgba(17, 24, 39, 0.7)'; card.style.backdropFilter = 'blur(10px)';
+                        card.style.border = '1px solid hsla(280, 100%, 70%, 0.3)'; card.style.boxShadow = '0 0 20px hsla(280, 100%, 70%, 0.2)';
+                        card.style.transform = `rotateY(${i * angle}deg) translateZ(300px)`;
+                        card.innerHTML = `<h3 class="font-heading-dark text-3xl font-bold text-white">${el.dataset.name}</h3><p class="font-body-dark text-2xl mt-4" style="color: hsl(280, 100%, 80%)">${el.dataset.role}</p>`;
+                        container.appendChild(card);
+                    });
+                    let curAngle = 0;
+                    function spin() { curAngle += 0.2; container.style.transform = `rotateX(10deg) rotateY(${curAngle}deg)`; animationHandles['2_content_loop'] = requestAnimationFrame(spin); }
+                    spin();
+                }
+
+                function runSlide3Engine() {
+                    const canvas = document.getElementById('s3-wave-canvas'); if (!canvas) return;
+                    const ctx = canvas.getContext('2d'); let w = canvas.width = window.innerWidth; let h = canvas.height = window.innerHeight;
+                    const mouse = { x: -9999, y: -9999 }; let time = 0; const grid = []; const pSize = w / 23;
+                    for(let x=0; x<25; x++) { grid[x] = []; for(let y=0; y<25; y++) grid[x][y] = { x: x*pSize - pSize/2, y: y*pSize - pSize/2, z: 0 }; }
+                    function mm(e) { mouse.x = e.clientX; mouse.y = e.clientY; } function mo() { mouse.x = -9999; }
+                    document.getElementById('slide-3').addEventListener('mousemove', mm); document.getElementById('slide-3').addEventListener('mouseout', mo);
+                    animationHandles['3_listeners'] = { off: () => { document.getElementById('slide-3').removeEventListener('mousemove', mm); document.getElementById('slide-3').removeEventListener('mouseout', mo); } };
+                    function draw() {
+                        ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, w, h); time += 0.01;
+                        for(let x=0; x<25; x++) for(let y=0; y<25; y++) {
+                            const p = grid[x][y]; let dist = Math.sqrt(Math.pow(p.x-mouse.x,2)+Math.pow(p.y-mouse.y,2));
+                            p.z = D2.SimplexNoise.noise3D(x*0.1, y*0.1, time)*20 + ((dist < 150) ? (1 - dist/150)*-50 : 0);
+                        }
+                        for(let x=0; x<24; x++) for(let y=0; y<24; y++) {
+                            const p1 = grid[x][y], p2 = grid[x+1][y], p3 = grid[x][y+1], p4 = grid[x+1][y+1];
+                            let t = Math.max(0, Math.min(1, D2.map((p1.z+p2.z+p3.z+p4.z)/4, -50, 20, 0, 1)));
+                            let r = D2.lerp(153, 245, t), g = D2.lerp(27, 158, t), b = D2.lerp(27, 11, t);
+                            ctx.fillStyle = ctx.strokeStyle = `rgb(${Math.floor(r)},${Math.floor(g)},${Math.floor(b)})`;
+                            ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p4.x, p4.y); ctx.lineTo(p3.x, p3.y); ctx.closePath(); ctx.fill();
+                        }
+                        animationHandles['3_bg_loop'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                }
+
+                function runSlide4Engine() {
+                    const bgCanvas = document.getElementById('canvas-4'); if(bgCanvas) {
+                        const ctx = bgCanvas.getContext('2d'); let w = bgCanvas.width = window.innerWidth; let h = bgCanvas.height = window.innerHeight;
+                        let drops = []; for(let i=0; i<200; i++) drops.push({ x: D2.rand(0, w), y: D2.rand(0, h), l: D2.rand(10, 25), v: D2.rand(3, 8), o: D2.rand(0.2, 0.8) });
+                        function draw() {
+                            ctx.clearRect(0, 0, w, h);
+                            drops.forEach(d => {
+                                d.y += d.v; if(d.y > h) { d.y = -d.l; d.x = D2.rand(0, w); }
+                                ctx.globalAlpha = d.o; ctx.lineWidth = 1; ctx.strokeStyle = '#4ade80'; 
+                                ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x, d.y+d.l); ctx.stroke();
+                            });
+                            ctx.globalAlpha = 1; animationHandles['4_bg_loop'] = requestAnimationFrame(draw);
+                        }
+                        draw();
+                    }
+                    const cards = document.querySelectorAll('#slide-4 .content-card'); const sC = []; let isRun = false;
+                    cards.forEach(card => {
+                        const cvs = card.querySelector('.s4-starfall-canvas'); if(!cvs) return; const ctx = cvs.getContext('2d');
+                        setTimeout(() => {
+                            const w = cvs.width = cvs.clientWidth; const h = cvs.height = cvs.clientHeight;
+                            const p = []; for(let i=0; i<30; i++) p.push({ x: D2.rand(0, w), y: D2.rand(-h, 0), v: D2.rand(1, 3), r: D2.rand(0.5, 1.5) });
+                            const d = { c: cvs, ctx: ctx, w: w, h: h, p: p, a: false }; sC.push(d);
+                            card.addEventListener('mouseenter', () => { d.a = true; if(!isRun) { isRun = true; drawSF(); } });
+                            card.addEventListener('mouseleave', () => { d.a = false; setTimeout(() => { if(!d.a) ctx.clearRect(0,0,w,h); }, 100); });
+                        }, 0);
+                    });
+                    function drawSF() {
+                        if(!isRun) { animationHandles['4_sf'] = null; return; }
+                        let act = false;
+                        sC.forEach(d => {
+                            if(!d.a) return; act = true; d.ctx.clearRect(0,0,d.w,d.h); d.ctx.fillStyle = '#8B5CF6';
+                            d.p.forEach(p => {
+                                p.y += p.v; if(p.y > d.h) { p.y = -20; p.x = D2.rand(0, d.w); }
+                                d.ctx.beginPath(); d.ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); d.ctx.fill();
+                            });
+                        });
+                        if(act) animationHandles['4_sf'] = requestAnimationFrame(drawSF); else { isRun = false; animationHandles['4_sf'] = null; }
+                    }
+                    animationHandles['4_l'] = { off: () => { sC.forEach(d => d.a = false); if(animationHandles['4_sf']) cancelAnimationFrame(animationHandles['4_sf']); isRun = false; } };
+                }
+
+                function runSlide5Engine() {
+                    const cvs = document.getElementById('canvas-5'); if(!cvs) return; const ctx = cvs.getContext('2d');
+                    let w = cvs.width = window.innerWidth; let h = cvs.height = window.innerHeight;
+                    const p = []; for(let i=0; i<100; i++) p.push({ x: D2.rand(0, w), y: D2.rand(0, h), vx: D2.rand(-0.3, 0.3), vy: D2.rand(-0.3, 0.3), r: D2.rand(1, 2.5) });
+                    function draw() {
+                        ctx.fillStyle = '#1e1b4b'; ctx.fillRect(0,0,w,h); ctx.fillStyle = '#D8BFD8'; ctx.strokeStyle = 'rgba(216,191,216,0.2)'; ctx.lineWidth = 0.5;
+                        p.forEach((pt, i) => {
+                            pt.x += pt.vx; pt.y += pt.vy; if(pt.x<0) pt.x=w; if(pt.x>w) pt.x=0; if(pt.y<0) pt.y=h; if(pt.y>h) pt.y=0;
+                            ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI*2); ctx.fill();
+                            for(let j=i+1; j<p.length; j++) {
+                                let d = Math.sqrt(Math.pow(pt.x-p[j].x,2) + Math.pow(pt.y-p[j].y,2));
+                                if(d<150) { ctx.beginPath(); ctx.moveTo(pt.x, pt.y); ctx.lineTo(p[j].x, p[j].y); ctx.stroke(); }
+                            }
+                        });
+                        animationHandles['5_bg'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                }
+
+                function runSlide6Engine() {
+                    const cvs = document.getElementById('canvas-6'); if(!cvs) return; const ctx = cvs.getContext('2d');
+                    let w = cvs.width = window.innerWidth; let h = cvs.height = window.innerHeight;
+                    const n = [], e = [], pl = []; for(let i=0; i<30; i++) n.push({ x: D2.rand(0, w), y: D2.rand(0, h) });
+                    n.forEach(n1 => {
+                        n.map(n2 => ({ n: n2, d: Math.pow(n1.x-n2.x,2)+Math.pow(n1.y-n2.y,2) })).filter(x => x.n !== n1).sort((a,b)=>a.d-b.d).slice(0,2).forEach(x => {
+                            if(!e.some(ed => (ed.a===n1 && ed.b===x.n) || (ed.a===x.n && ed.b===n1))) e.push({ a: n1, b: x.n });
+                        });
+                    });
+                    function draw() {
+                        ctx.fillStyle = 'rgba(0,0,0,0.1)'; ctx.fillRect(0,0,w,h); ctx.strokeStyle = 'rgba(0,255,255,0.1)'; ctx.lineWidth = 1;
+                        e.forEach(l => { ctx.beginPath(); ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(l.b.x, l.b.y); ctx.stroke(); });
+                        ctx.fillStyle = 'rgba(0,255,255,0.2)'; n.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI*2); ctx.fill(); });
+                        if(Math.random()>0.9 && e.length) pl.push({ e: e[Math.floor(Math.random()*e.length)], p: 0, s: D2.rand(0.005, 0.01) });
+                        ctx.fillStyle = '#00FFFF'; ctx.shadowBlur = 10; ctx.shadowColor = '#00FFFF';
+                        for(let i=pl.length-1; i>=0; i--) {
+                            pl[i].p += pl[i].s; if(pl[i].p >= 1) { pl.splice(i, 1); continue; }
+                            let x = D2.lerp(pl[i].e.a.x, pl[i].e.b.x, pl[i].p), y = D2.lerp(pl[i].e.a.y, pl[i].e.b.y, pl[i].p);
+                            ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI*2); ctx.fill();
+                        }
+                        ctx.shadowBlur = 0; animationHandles['6_bg'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                    const hd = document.querySelectorAll('.s6-accordion-header'), it = document.querySelectorAll('.s6-accordion-item');
+                    const clk = (e) => { const p = e.currentTarget.parentElement; const a = p.classList.contains('active'); it.forEach(x => x.classList.remove('active')); if(!a) p.classList.add('active'); };
+                    hd.forEach(h => h.addEventListener('click', clk)); animationHandles['6_l'] = { off: () => hd.forEach(h => h.removeEventListener('click', clk)) };
+                }
+
+                function runSlide7Engine() {
+                    const cvs = document.getElementById('canvas-7'); if(!cvs) return; const ctx = cvs.getContext('2d');
+                    let w = cvs.width = window.innerWidth; let h = cvs.height = window.innerHeight;
+                    const p = []; for(let i=0; i<100; i++) p.push({ x: D2.rand(0, w), y: D2.rand(0, h), vx: D2.rand(-0.2, 0.2), vy: D2.rand(-1.5, -0.5), r: D2.rand(1, 3), o: D2.rand(0.1, 0.5) });
+                    function draw() {
+                        ctx.fillStyle = 'rgba(24,24,27,0.1)'; ctx.fillRect(0,0,w,h);
+                        p.forEach(pt => {
+                            pt.x += pt.vx; pt.y += pt.vy; if(pt.x<0||pt.x>w) pt.vx*=-1; if(pt.y<0) pt.y=h;
+                            pt.o += D2.rand(-0.01, 0.01); pt.o = Math.max(0, Math.min(0.5, pt.o));
+                            ctx.fillStyle = `rgba(255,215,0,${pt.o})`; ctx.shadowBlur = 15; ctx.shadowColor = '#FFD700';
+                            ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI*2); ctx.fill(); ctx.shadowBlur=0;
+                        });
+                        animationHandles['7_bg'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                    const el = document.getElementById('slide-7'), cds = document.querySelectorAll('.s7-card');
+                    if(!el || !cds.length) return;
+                    const mm = (e) => { const rx = D2.map(e.clientY, 0, h, 10, -10), ry = D2.map(e.clientX, 0, w, -10, 10); cds.forEach((c, i) => c.style.transform = `rotateX(${rx}deg) rotateY(${ry + (i===0?-3:3)}deg)`); };
+                    const ml = () => cds.forEach(c => c.style.transform = 'rotateX(0deg) rotateY(0deg)');
+                    el.addEventListener('mousemove', mm); el.addEventListener('mouseleave', ml);
+                    animationHandles['7_l'] = { off: () => { el.removeEventListener('mousemove', mm); el.removeEventListener('mouseleave', ml); } };
+                }
+
+                function runSlide8Engine() {
+                    const cvs = document.getElementById('canvas-8'); if(!cvs) return; const ctx = cvs.getContext('2d');
+                    let w = cvs.width = window.innerWidth; let h = cvs.height = window.innerHeight; let t = 0;
+                    function draw() {
+                        ctx.fillStyle = '#000'; ctx.fillRect(0,0,w,h); t+=0.02; ctx.strokeStyle='rgba(255,0,255,0.4)'; ctx.lineWidth=2;
+                        for(let y=-50; y<h+50; y+=10) {
+                            ctx.beginPath(); ctx.moveTo(0, y);
+                            for(let x=0; x<w; x+=10) ctx.lineTo(x, y + D2.SimplexNoise.noise3D(x*0.003, y*0.003, t)*30);
+                            ctx.stroke();
+                        }
+                        animationHandles['8_bg'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                    const el = document.getElementById('slide-8'), c1 = document.getElementById('s8-card-1'), c2 = document.getElementById('s8-card-2');
+                    if(!el||!c1||!c2) return;
+                    const mm = (e) => { if(e.clientX < w/2) { c1.classList.add('active'); c2.classList.remove('active'); } else { c2.classList.add('active'); c1.classList.remove('active'); } };
+                    const ml = () => { c1.classList.remove('active'); c2.classList.remove('active'); };
+                    el.addEventListener('mousemove', mm); el.addEventListener('mouseleave', ml);
+                    animationHandles['8_l'] = { off: () => { el.removeEventListener('mousemove', mm); el.removeEventListener('mouseleave', ml); } };
+                }
+
+                function runSlide9Engine() {
+                    const cvs = document.getElementById('canvas-9'); if(!cvs) return; const ctx = cvs.getContext('2d');
+                    let w = cvs.width = window.innerWidth; let h = cvs.height = window.innerHeight; let t = 0;
+                    const hs = 50, hw = Math.sqrt(3)*hs, hh = 2*hs;
+                    function dh(x, y, s, o) {
+                        ctx.beginPath(); for(let i=0; i<6; i++) ctx.lineTo(x + s*Math.cos(i*Math.PI/3), y + s*Math.sin(i*Math.PI/3));
+                        ctx.closePath(); ctx.strokeStyle=`rgba(255,165,0,${o*0.5})`; ctx.stroke(); ctx.fillStyle=`rgba(255,165,0,${o*0.2})`; ctx.fill();
+                    }
+                    function draw() {
+                        t+=0.01; ctx.fillStyle='#0c0a09'; ctx.fillRect(0,0,w,h); ctx.lineWidth=1;
+                        for(let y=-hh; y<h+hh; y+=hh*0.75) for(let x=-hw; x<w+hw; x+=hw) {
+                            let xo = (y/(hh*0.75))%2==0 ? 0 : hw/2;
+                            let o = Math.pow((D2.SimplexNoise.noise3D(x*0.001, y*0.001, t)+1)/2, 3);
+                            dh(x+xo, y, hs, o);
+                        }
+                        animationHandles['9_bg'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                    const hsps = document.querySelectorAll('.s9-hotspot'), cnts = document.querySelectorAll('.s9-display-content');
+                    const mo = (e) => {
+                        const tid = e.currentTarget.id.replace('hotspot', 'content');
+                        hsps.forEach(h => h.classList.remove('active')); e.currentTarget.classList.add('active');
+                        cnts.forEach(c => c.classList.toggle('active', c.id === tid));
+                    };
+                    hsps.forEach(h => h.addEventListener('mouseover', mo));
+                    animationHandles['9_l'] = { off: () => hsps.forEach(h => h.removeEventListener('mouseover', mo)) };
+                }
+
+                function runSlide10Engine() {
+                    const cvs = document.getElementById('canvas-10'); if(!cvs) return; const ctx = cvs.getContext('2d');
+                    let w = cvs.width = window.innerWidth; let h = cvs.height = window.innerHeight; let t = 0;
+                    function draw() {
+                        ctx.fillStyle = '#0f1700'; ctx.fillRect(0,0,w,h); t+=0.005; ctx.lineWidth=1.5;
+                        for(let i=0; i<Math.floor(h/40); i++) {
+                            let yb = i*40+20; ctx.beginPath(); ctx.moveTo(0, yb);
+                            for(let x=0; x<=w; x+=5) ctx.lineTo(x, yb + D2.SimplexNoise.noise3D(x*0.005, i*0.1, t)*30);
+                            let v = Math.max(0, Math.min(1, D2.SimplexNoise.noise3D(i*0.05, 0, t)*0.5+0.5));
+                            let r=D2.lerp(50,50,v), g=D2.lerp(150,205,v), b=D2.lerp(50,50,v);
+                            ctx.strokeStyle = `rgba(${Math.floor(r)},${Math.floor(g)},${Math.floor(b)},0.6)`; ctx.stroke();
+                        }
+                        animationHandles['10_bg'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                }
+
+                function runSlide11Engine() {
+                    const cvs = document.getElementById('canvas-11'); if(!cvs) return; const ctx = cvs.getContext('2d');
+                    let w = cvs.width = window.innerWidth; let h = cvs.height = window.innerHeight; let t = 0;
+                    function draw() {
+                        t+=0.01; ctx.fillStyle = '#18181b'; ctx.fillRect(0,0,w,h); ctx.strokeStyle = 'rgba(100,100,100,0.1)'; ctx.lineWidth=1;
+                        for(let x=0; x<w; x+=50) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+                        for(let y=0; y<h; y+=50) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+                        if(Math.random()>0.95) {
+                            ctx.fillStyle = (Math.random()>0.3) ? 'rgba(50,205,50,0.8)' : 'rgba(255,69,0,0.8)';
+                            let n=D2.SimplexNoise.noise(t,t), x=D2.map(n,-1,1,0,w), y=D2.map(n,-1,1,0,h);
+                            ctx.shadowBlur=20; ctx.shadowColor=ctx.fillStyle;
+                            ctx.fillRect(Math.floor(x/50)*50, Math.floor(y/50)*50, 50, 50); ctx.shadowBlur=0;
+                        }
+                        animationHandles['11_bg'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                }
+
+                function runSlide12Engine() {
+                    const cvs = document.getElementById('canvas-12'); if(!cvs) return; const ctx = cvs.getContext('2d');
+                    let w = cvs.width = window.innerWidth; let h = cvs.height = window.innerHeight;
+                    const p = []; for(let i=0; i<200; i++) p.push({ x: D2.rand(0, w), y: D2.rand(0, h), vx: D2.rand(-0.1, 0.1), vy: D2.rand(-0.5, -1.5), r: D2.rand(1, 3), o: D2.rand(0.2, 0.8) });
+                    function draw() {
+                        ctx.fillStyle = 'rgba(20,17,0,0.1)'; ctx.fillRect(0,0,w,h);
+                        p.forEach(pt => {
+                            pt.x+=pt.vx; pt.y+=pt.vy; if(pt.y<0) { pt.y=h; pt.x=D2.rand(0,w); } if(pt.x<0||pt.x>w) pt.vx*=-1;
+                            ctx.fillStyle='#FFD700'; ctx.shadowBlur=10; ctx.shadowColor='#FFD700'; ctx.globalAlpha=pt.o;
+                            ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI*2); ctx.fill(); ctx.shadowBlur=0; ctx.globalAlpha=1;
+                        });
+                        animationHandles['12_bg'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                    const tabs = document.querySelectorAll('.s12-new-tab'), cnts = document.querySelectorAll('.s12-new-content');
+                    const mo = (e) => {
+                        const tid = e.currentTarget.dataset.target;
+                        tabs.forEach(t => t.classList.remove('active')); e.currentTarget.classList.add('active');
+                        cnts.forEach(c => c.classList.toggle('active', c.id === tid));
+                    };
+                    tabs.forEach(t => t.addEventListener('mouseover', mo));
+                    animationHandles['12_l'] = { off: () => tabs.forEach(t => t.removeEventListener('mouseover', mo)) };
+                }
+
+                function runSlide13Engine() {
+                    const cvs = document.getElementById('starfield-canvas'); if(!cvs) return; const ctx = cvs.getContext('2d');
+                    let w = cvs.width = window.innerWidth; let h = cvs.height = window.innerHeight;
+                    const stars = []; for(let i=0; i<2000; i++) stars.push({ x: (Math.random()-0.5)*2000, y: (Math.random()-0.5)*2000, z: Math.random()*2000 });
+                    const mouse = { x: 0, y: 0 };
+                    function mm(e) { mouse.x = (e.clientX-w/2)*0.1; mouse.y = (e.clientY-h/2)*0.1; }
+                    cvs.addEventListener('mousemove', mm); animationHandles['13_l'] = { off: () => cvs.removeEventListener('mousemove', mm) };
+                    function draw() {
+                        ctx.fillStyle='#000'; ctx.fillRect(0,0,w,h); ctx.fillStyle='#FFF'; ctx.save(); ctx.translate(w/2, h/2);
+                        stars.forEach(s => {
+                            s.z-=1; if(s.z<1) { s.z=2000; s.x=(Math.random()-0.5)*2000; s.y=(Math.random()-0.5)*2000; }
+                            let sc = 300/s.z, x = (s.x-mouse.x)*sc, y = (s.y-mouse.y)*sc, sz = sc*1.5;
+                            if(x>-w/2 && x<w/2 && y>-h/2 && y<h/2) { ctx.beginPath(); ctx.arc(x, y, sz, 0, Math.PI*2); ctx.fill(); }
+                        });
+                        ctx.restore(); animationHandles['13_bg'] = requestAnimationFrame(draw);
+                    }
+                    draw();
+                }
+
+                // --- INIT ---
+                startSlideAnimation(0);
+                triggerContentAnimations(slides[0]);
+            });
+        })();
+    </script>
+</body>
+</html>
+    </textarea>
+
+    <!-- 3. INJECT FROM SAFE STORAGE -->
+    <script>
+        // Reading from textarea preserves formatting exactly and avoids JS string parsing errors
+        const safeCode = document.getElementById('hidden-source').value.trim();
+        document.getElementById('code-display').textContent = safeCode;
+
+        function copyCode() {
+            const textArea = document.createElement("textarea");
+            textArea.value = safeCode;
+            
+            // Ensure element is part of document but not visible
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            textArea.style.top = "0";
+            document.body.appendChild(textArea);
+            
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    const label = document.getElementById('copy-label');
+                    
+                    // Let's stick to the visual feedback logic but change the copy mechanism.
+                    label.innerHTML = '<span class="text-green-400 font-bold">COPIED!</span>';
+                    setTimeout(() => {
+                        label.innerHTML = 'Copy to Clipboard';
+                    }, 2000);
+                } else {
+                    console.error('Fallback: Copying text command was ' + msg);
+                }
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>
